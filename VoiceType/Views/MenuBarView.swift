@@ -39,8 +39,23 @@ struct MenuBarView: View {
 
         Divider()
 
-        SettingsLink {
-            Text("Settings...")
+        Button("Settings...") {
+            NSApplication.shared.activate(ignoringOtherApps: true)
+            if #available(macOS 14, *) {
+                NSApp.sendAction(Selector(("showSettingsWindow:")), to: nil, from: nil)
+            } else {
+                NSApp.sendAction(Selector(("showPreferencesWindow:")), to: nil, from: nil)
+            }
+            // Bring settings window to front after a brief delay
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
+                for window in NSApplication.shared.windows {
+                    if window.title.contains("Settings") || window.title.contains("Preferences") || window.identifier?.rawValue == "com_apple_SwiftUI_Settings_window" {
+                        window.makeKeyAndOrderFront(nil)
+                        window.orderFrontRegardless()
+                        break
+                    }
+                }
+            }
         }
 
         Button("Quit") {

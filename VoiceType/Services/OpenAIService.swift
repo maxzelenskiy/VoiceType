@@ -34,6 +34,9 @@ struct OpenAIService {
             body.appendMultipart(name: "language", value: language.rawValue, boundary: boundary)
         }
 
+        // Prompt hint: helps Whisper handle mixed-language speech
+        body.appendMultipart(name: "prompt", value: "This audio may contain mixed languages (Russian and English). Transcribe all languages accurately, preserving code-switching.", boundary: boundary)
+
         // response_format
         body.appendMultipart(name: "response_format", value: "json", boundary: boundary)
 
@@ -71,7 +74,7 @@ struct OpenAIService {
             "messages": [
                 [
                     "role": "system",
-                    "content": "You are a text post-processor for voice transcription. Fix punctuation, capitalization, and minor errors. Output ONLY the corrected text, nothing else. Preserve the original language. Do not translate. Do not add or remove content."
+                    "content": "You are a text post-processor for voice transcription. Fix punctuation, capitalization, and minor errors. Output ONLY the corrected text, nothing else. The text may contain mixed languages (e.g. Russian with English words/phrases) — preserve ALL languages exactly as spoken. Do not translate. Do not remove foreign-language words or phrases. Do not add or remove content."
                 ],
                 [
                     "role": "user",
