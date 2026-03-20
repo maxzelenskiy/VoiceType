@@ -66,6 +66,14 @@ make dmg
 - OpenAI GPT-4o-mini (post-processing)
 - No third-party dependencies
 
+## Privacy & Security
+
+- **API key** is stored in macOS Keychain — never saved to disk or included in the repository
+- **Audio** is sent directly to OpenAI's API over HTTPS and is not stored locally after transcription
+- **No telemetry** — the app makes no network requests other than to `api.openai.com`
+- **No sandbox** — the app requires full Accessibility access to capture global hotkeys and paste text. This is standard for keyboard-driven utilities on macOS
+- **Open source** — you can audit every line of code
+
 ## License
 
 MIT
