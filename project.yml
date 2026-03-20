@@ -1,0 +1,27 @@
+name: VoiceType
+options:
+  bundleIdPrefix: com.voicetype
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+targets:
+  VoiceType:
+    type: application
+    platform: macOS
+    sources:
+      - path: VoiceType
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.voicetype.app
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "5.9"
+        INFOPLIST_FILE: VoiceType/Resources/Info.plist
+        CODE_SIGN_ENTITLEMENTS: VoiceType/Resources/VoiceType.entitlements
+        LD_RUNPATH_SEARCH_PATHS: "$(inherited) @executable_path/../Frameworks"
+    entitlements:
+      path: VoiceType/Resources/VoiceType.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
